@@ -1,5 +1,9 @@
 # os.particle-bus
 
+> **os.particle-bus has moved to [os.suite](https://github.com/austinatchley/os.suite/tree/main/particle-bus).** The code, its history and all new work are there.
+> Please report problems in [os.suite's issues](https://github.com/austinatchley/os.suite/issues). This repository stays as it was, for its older issues and
+> pull requests.
+
 A mix-bus processor in the spirit of Cradle's The God Particle, built to be the **last plugin on the mix
 bus**. It also works on a drum bus. It's a prototype: the engine works, but nobody has tuned the sound by ear yet.
 
