@@ -157,6 +157,12 @@ TEST_CASE("moving the crossovers while audio runs never allocates") {
     }
 }
 
+TEST_CASE("the latency is no higher than The God Particle's") {
+    pbus::ParticleBus engine;
+    engine.prepare(48000, 512, {});
+    CHECK(engine.latency() <= 189);
+}
+
 TEST_CASE("the delay is the reported latency with the limiter and Amount on or off, at every sample rate") {
     constexpr size_t kClick = 1000;
     for (double sampleRate : kSampleRates)
