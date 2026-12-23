@@ -148,6 +148,7 @@ TEST_CASE("switching the limiter off leaves the chain before it, with the same d
     CHECK(a.latency() == b.latency());
     // Without the limiter: identical to the stages before it, delayed
     pbus::CharacterStage character;
+    character.prepare(48000);
     character.configure(off, 48000);
     character.reset();
     Audio expected = input;
@@ -159,11 +160,24 @@ TEST_CASE("switching the limiter off leaves the chain before it, with the same d
         expected.right[i] = static_cast<float>(right);
     }
     const Audio unlimited = processed(input, off);
-    const auto latency = static_cast<size_t>(b.latency());
+    const auto latency = static_cast<size_t>(b.latency() - character.latency());
     CHECK(largestDifference(expected.left, unlimited.left, latency) < 1e-7);
     CHECK(largestDifference(expected.right, unlimited.right, latency) < 1e-7);
     // and with it, a signal far below the ceiling passes unchanged too
     CHECK(largestDifference(processed(input, on).left, unlimited.left) < 1e-6);
+}
+
+TEST_CASE("Amount 0 returns the input itself, only later: the band split adds no phase shift") {
+    pbus::Settings settings = withoutLimiter();
+    settings.amount = 0;
+    const Audio input = noise(96000);
+    for (double sampleRate : kSampleRates) {
+        pbus::ParticleBus engine;
+        engine.prepare(sampleRate, 512, settings);
+        CAPTURE(sampleRate);
+        const auto latency = static_cast<size_t>(engine.latency());
+        CHECK(largestDifference(input.left, processed(input, settings, sampleRate).left, latency) < 1e-6);
+    }
 }
 
 TEST_CASE("NaN and infinity count as silence") {
