@@ -120,6 +120,8 @@ Gain of a centred sine at Amount 100, in dB, by input peak:
 - Linear-phase crossovers with the same 151 samples of delay. Zero-latency ones delayed 100 Hz by 3.5 ms more than
   the highs, which lowered the crest factor of the drum loop by 1 dB. Filters this short separate the lowest bands
   less sharply, and longer ones (up to 360 samples) hardly improved the match.
+  They also ring faintly just before a hit, as the original does. In the last millisecond before a kick, ours stays 33 dB
+  below the hit and the original 35 dB; earlier than that, 43 dB and 50 dB.
 - The third harmonic fits a sine curve with **one constant drive per band**, 1.6 to 1.8.
 - The gain by Amount fits a compressed copy blended with the dry signal. The share grows evenly to Amount 100, then
   evenly to everything at 200, but each band needs its own share: 63, 50 and 30 %.
