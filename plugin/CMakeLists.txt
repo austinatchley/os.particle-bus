@@ -17,14 +17,13 @@ else()
 endif()
 include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/OsLimiter.cmake)
 
-# The look is os.limiter's own: its theme, widgets and fonts, from the pinned commit
+# The look is os.limiter's own: its theme, widgets, fonts and pictures of the hardware, from the pinned commit
 set(OSL_PLUGIN ${oslimiter_SOURCE_DIR}/plugin)
 juce_add_binary_data(OslFonts SOURCES
   ${OSL_PLUGIN}/Resources/fonts/Inter-Regular.ttf ${OSL_PLUGIN}/Resources/fonts/Inter-SemiBold.ttf
   ${OSL_PLUGIN}/Resources/fonts/JetBrainsMono-Regular.ttf ${OSL_PLUGIN}/Resources/fonts/JetBrainsMono-Bold.ttf)
 set_target_properties(OslFonts PROPERTIES POSITION_INDEPENDENT_CODE ON)
-# Knobs, keys and surfaces, rendered by art/
-file(GLOB PANEL_ART CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/Resources/*.png ${CMAKE_CURRENT_SOURCE_DIR}/Resources/*.jpg)
+file(GLOB PANEL_ART CONFIGURE_DEPENDS ${OSL_PLUGIN}/Resources/panel/*.png ${OSL_PLUGIN}/Resources/panel/*.jpg)
 juce_add_binary_data(PanelArt HEADER_NAME PanelArt.h NAMESPACE PanelArt SOURCES ${PANEL_ART})
 set_target_properties(PanelArt PROPERTIES POSITION_INDEPENDENT_CODE ON)
 add_library(os_limiter_look INTERFACE)
